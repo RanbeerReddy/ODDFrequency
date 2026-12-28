@@ -1,7 +1,3 @@
-/**
- * Odd Frequency - Product Detail Modal & Mobile Bottom Sheet
- */
-
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -13,7 +9,7 @@
   -webkit-backdrop-filter: blur(12px);
   z-index: var(--z-modal);
   display: flex;
-  align-items: flex-end; /* Mobile bottom sheet */
+  align-items: flex-end;
   justify-content: center;
   padding: 0;
   overflow-y: auto;
@@ -37,7 +33,7 @@
   border: 1px solid var(--border-color);
   width: 100%;
   max-width: 960px;
-  max-height: 90vh;
+  max-height: 88dvh;
   overflow-y: auto;
   border-top-left-radius: var(--radius-lg);
   border-top-right-radius: var(--radius-lg);
@@ -45,13 +41,15 @@
   display: flex;
   flex-direction: column;
   animation: modal-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overscroll-behavior: contain;
 }
 
 @media (min-width: 768px) {
   .modal-content {
     border-radius: var(--radius-md);
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
     max-height: 85vh;
   }
 }
@@ -61,7 +59,6 @@
   to { transform: translateY(0); }
 }
 
-/* Close Button */
 .modal-close-btn {
   position: absolute;
   top: 1rem;
@@ -77,6 +74,7 @@
   color: var(--text-primary);
   z-index: 10;
   transition: all 0.2s ease;
+  font-size: 1.6rem;
 }
 
 .modal-close-btn:hover {
@@ -85,7 +83,6 @@
   transform: rotate(90deg);
 }
 
-/* Left Gallery Column */
 .modal-gallery {
   background: #000;
   width: 100%;
@@ -100,15 +97,16 @@
   width: 100%;
   height: 100%;
   max-height: 520px;
-  object-fit: cover;
+  object-fit: contain;
 }
 
-/* Right Details Column */
 .modal-details {
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+  padding: 3.5rem clamp(1.25rem, 3vw, 2.25rem) 2rem;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  min-width: 0;
+  overscroll-behavior: contain;
 }
 
 .modal-badge-row {
@@ -116,6 +114,8 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.85rem;
+  align-items: start;
+  flex-direction: column;
 }
 
 .modal-product-title {
@@ -143,6 +143,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   margin-bottom: 1.5rem;
 }
 
@@ -166,7 +168,6 @@
   margin-bottom: 1.75rem;
 }
 
-/* Fabric Specs Checklist */
 .modal-specs-title {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -198,7 +199,6 @@
   font-weight: 700;
 }
 
-/* Action Boxes: Vote & Notify */
 .modal-actions-wrap {
   display: flex;
   flex-direction: column;
@@ -219,7 +219,7 @@
   font-weight: 700;
   padding: 0.9rem 1.25rem;
   background: var(--accent-purple);
-  color: #ffffff;
+  color: #09090b;
   border-radius: var(--radius-sm);
   box-shadow: 0 0 20px var(--accent-purple-glow);
   transition: all 0.2s ease;
@@ -237,7 +237,6 @@
   box-shadow: none;
 }
 
-/* Notify / Waitlist Box */
 .modal-notify-form {
   display: flex;
   gap: 0.5rem;
@@ -276,3 +275,30 @@
   color: var(--bg-primary);
 }
 
+dialog.modal-backdrop, dialog.mobile-sheet-backdrop {
+  color: inherit;
+  border: none;
+  margin: 0;
+  max-width: 100%;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  overscroll-behavior: contain;
+}
+dialog:not([open]) { display: none; }
+dialog::backdrop { background: transparent; }
+
+@media (max-width: 767px) {
+  .modal-content { display: block; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .modal-details { overflow: visible; padding-top: 1.25rem; }
+  .modal-gallery img { height: 42dvh; }
+  .modal-close-btn { position: sticky; float: right; margin: 0 0 -36px; }
+}
+.modal-notify-form, .first-freq-form { flex-wrap: wrap; }
+.modal-notify-input, .first-freq-input { min-width: 0; flex-basis: 12rem; font-size: 1rem; }
+.waitlist-notice, .waitlist-error { font: 0.8rem/1.6 var(--font-mono); color: var(--text-secondary); }
+.waitlist-notice.success { color: var(--accent-lime); }
+.waitlist-error { flex-basis: 100%; color: #fca5a5; }
+@media (max-width: 479px) {
+  .first-freq-input { flex-basis: auto; }
+}

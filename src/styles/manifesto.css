@@ -1,8 +1,3 @@
-/**
- * Odd Frequency - Brand Manifesto & Early Signal Newsletter
- */
-
-/* Manifesto Section */
 .manifesto-section {
   padding-top: clamp(3rem, 6vw, 5rem);
   padding-bottom: clamp(3rem, 6vw, 5rem);
@@ -39,7 +34,7 @@
 .manifesto-big-quote {
   font-family: var(--font-headline);
   font-weight: 800;
-  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  font-size: clamp(1.5rem, 5vw, 3.2rem);
   letter-spacing: -0.03em;
   line-height: 1.05;
   color: var(--text-primary);
@@ -110,10 +105,6 @@
   color: var(--text-secondary);
   line-height: 1.5;
 }
-
-/* -------------------------------------------------------------------------- */
-/*  Early Signal Newsletter Section                                           */
-/* -------------------------------------------------------------------------- */
 
 .first-frequency-section {
   padding-top: clamp(3rem, 6vw, 5rem);
@@ -196,7 +187,7 @@
   font-weight: 700;
   padding: 0.85rem 1.5rem;
   background: var(--accent-purple);
-  color: #ffffff;
+  color: #09090b;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   letter-spacing: 0.04em;
@@ -208,3 +199,9 @@
   transform: translateY(-1px);
 }
 
+.manifesto-aside, .manifesto-text-block { min-width: 0; }
+@media (min-width: 900px) {
+  .manifesto-big-quote { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+}
+
+.manifesto-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }

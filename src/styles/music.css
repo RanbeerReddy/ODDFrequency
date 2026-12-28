@@ -1,12 +1,3 @@
-/**
- * Odd Frequency - Music Sound Vault Page & Broadcaster Styling
- */
-
-.music-page-container {
-  padding-top: 2.5rem;
-  padding-bottom: 5rem;
-}
-
 .music-hero-title-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -28,7 +19,6 @@
   border-radius: var(--radius-sm);
 }
 
-/* 5 Stations Deck Grid */
 .stations-deck-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -84,22 +74,25 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .station-freq-badge {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--station);
   background: var(--bg-tertiary);
   padding: 0.25rem 0.55rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
+  border-color: currentColor;
 }
 
 .station-transmitting-pill {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--accent-purple);
+  color: var(--station);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -134,18 +127,17 @@
   transition: all 0.2s ease;
 }
 
-.station-deck-card:hover .btn-station-tune {
+.station-deck-card:hover .btn-station-tune:not([aria-pressed="true"]) {
   color: var(--text-primary);
   border-color: var(--border-light);
 }
 
-.btn-station-tune.active {
-  background: var(--accent-purple);
-  color: #ffffff;
-  border-color: var(--accent-purple);
+.btn-station-tune[aria-pressed="true"] {
+  background: var(--station);
+  border-color: var(--station);
+  color: #000;
 }
 
-/* Filter and Search Bar */
 .music-filter-toolbar {
   display: flex;
   flex-direction: column;
@@ -171,6 +163,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .music-search-box {
@@ -193,11 +186,8 @@
   font-size: 0.78rem;
   outline: none;
   width: 160px;
-}
-
-.music-search-clear {
-  color: var(--text-tertiary);
-  font-size: 1.1rem;
+  flex: 1;
+  min-width: 6rem;
 }
 
 .btn-tune-broadcast {
@@ -215,14 +205,13 @@
   white-space: nowrap;
 }
 
-.btn-tune-broadcast.active {
+.btn-tune-broadcast[aria-pressed="true"] {
   background: var(--accent-purple);
   border-color: var(--accent-purple);
-  color: #fff;
+  color: #09090b;
   box-shadow: 0 0 15px var(--accent-purple-glow);
 }
 
-/* Tracklist Table */
 .music-tracklist-section {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
@@ -244,19 +233,15 @@
 @media (min-width: 768px) {
   .tracklist-header-row {
     display: grid;
-    grid-template-columns: 40px 1fr 140px 140px 80px 120px;
+    grid-template-columns: 28px minmax(0, 1fr) 104px 125px 52px 106px;
     align-items: center;
     gap: 1rem;
   }
 }
 
-.tracklist-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Responsive Table Row: Card-like on mobile, clean row on desktop */
 .track-table-row {
+  width: 100%;
+  text-align: left;
   display: flex;
   flex-direction: column;
   padding: 1rem;
@@ -269,7 +254,7 @@
 @media (min-width: 768px) {
   .track-table-row {
     display: grid;
-    grid-template-columns: 40px 1fr 140px 140px 80px 120px;
+    grid-template-columns: 28px minmax(0, 1fr) 104px 125px 52px 106px;
     align-items: center;
     gap: 1rem;
     padding: 0.85rem 1.25rem;
@@ -344,6 +329,7 @@
 }
 
 .btn-track-play {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -358,19 +344,14 @@
   transition: all 0.2s ease;
 }
 
-.btn-track-play:hover, .btn-track-play.active {
+.track-table-row:hover .btn-track-play, .is-current .btn-track-play {
   background: var(--accent-purple);
   border-color: var(--accent-purple);
-  color: #fff;
+  color: #09090b;
 }
 
-/* Mixtape Cassette Archives */
 .mixtapes-archive-section {
   margin-top: 3rem;
-}
-
-.mixtapes-header {
-  margin-bottom: 1.5rem;
 }
 
 .mixtapes-title {
@@ -436,6 +417,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  flex: 1;
 }
 
 .mixtape-name {
@@ -459,6 +441,36 @@
   color: var(--text-tertiary);
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.5rem;
+  margin-top: auto;
 }
 
+.track-col-info, .station-deck-card, .music-search-box, .music-search-input { min-width: 0; }
+
+.music-search-box:focus-within { border-color: var(--accent-purple); }
+.search-empty { padding: 1.5rem; color: var(--text-secondary); }
+.search-empty button { color: var(--accent-purple); text-decoration: underline; }
+
+.station-transmitting-pill .mini-pulse-dot {
+  position: static;
+  background: var(--station);
+}
+
+.mixtape-body .btn-station-tune { width: auto; padding-inline: 0.4rem; }
+@media (min-width: 768px) and (max-width: 960px) {
+  .tracklist-header-row, .track-table-row { grid-template-columns: 24px minmax(0, 1fr) 98px 48px 106px; }
+  .th-genre, .track-col-genre { display: none; }
+}
+@media (max-width: 767px) {
+  .track-table-row { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .track-col-info { grid-column: 1 / -1; }
+  .track-col-genre, .track-col-duration { display: none; }
+}
+
+.station-deck-card .btn-station-tune::after { content: ''; position: absolute; inset: 0; }
+
+.station-live-badge { font-size: 0.7rem; color: var(--text-tertiary); }
+
+.mixtape-actions { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+.mixtape-actions button { flex-grow: 1; }
+.mixtape-actions a { white-space: nowrap; }
+.track-table-row:focus-visible { outline-offset: -2px; }

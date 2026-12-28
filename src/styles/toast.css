@@ -1,10 +1,6 @@
-/**
- * Odd Frequency - Micro-interaction Toast Alerts
- */
-
 .toast-container {
   position: fixed;
-  bottom: 84px; /* Sits above mobile mini player or desktop floating player */
+  bottom: 84px;
   right: 20px;
   z-index: var(--z-toast);
   display: flex;
@@ -16,7 +12,7 @@
 
 @media (min-width: 768px) {
   .toast-container {
-    bottom: 24px;
+    bottom: 80px;
     right: 24px;
     max-width: 380px;
   }
@@ -36,7 +32,7 @@
   gap: 0.65rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 15px var(--accent-purple-glow);
   animation: toast-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 @keyframes toast-slide-in {
@@ -49,4 +45,3 @@
     opacity: 1;
   }
 }
-
