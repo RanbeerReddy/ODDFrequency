@@ -1,172 +1,119 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { AudioContext } from './audioContextDef.js';
-import { DEFAULT_TRACKS, STATIONS } from '../data/musicTracks.js';
+import { useRef, useState } from 'react';
+import { AudioContext } from './useAudio.js';
+import { DEFAULT_TRACKS, getTracksByStation } from '../data/musicTracks.js';
+import { stationPosition, stepTrack, trackLength } from '../utils/radio.js';
 
 export function AudioProvider({ children }) {
-  const [tracks, setTracks] = useState(DEFAULT_TRACKS);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTrack, setTrack] = useState(DEFAULT_TRACKS[0]);
+  const [status, setStatus] = useState('idle');
   const [volume, setVolumeState] = useState(70);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [currentStation, setCurrentStation] = useState(STATIONS[0]);
+  const [duration, setDuration] = useState(trackLength(currentTrack));
   const [crtMode, setCrtMode] = useState(false);
   const [theatreMode, setTheatreMode] = useState(false);
   const [visualizerActive, setVisualizerActive] = useState(true);
-  const [isLiveSync, setIsLiveSync] = useState(false);
-  const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
-
+  const [isLiveSync, setLiveSync] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const playerRef = useRef(null);
-  const timerRef = useRef(null);
 
-  const currentTrack = tracks[currentIndex] || tracks[0];
+  const currentStation = currentTrack.station;
+  const isPlaying = status === 'playing';
+  const active = status === 'loading' || isPlaying;
 
-  // Derived track duration in seconds
-  const duration = useMemo(() => {
-    if (!currentTrack?.duration) return 240;
-    const parts = currentTrack.duration.split(':');
-    if (parts.length === 2) {
-      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-    }
-    return 240;
-  }, [currentTrack]);
-
-  // Audio playback ticker simulation for background/fallback audio
-  useEffect(() => {
-    if (isPlaying) {
-      timerRef.current = setInterval(() => {
-        setCurrentTime(prev => {
-          if (prev >= duration) {
-            setCurrentIndex(idx => (idx + 1) % tracks.length);
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 1000);
+  function start(track, seconds = 0, synced = false) {
+    setExpanded(true);
+    setLiveSync(synced);
+    setStatus('loading');
+    setCurrentTime(seconds);
+    if (currentTrack !== track || !playerRef.current || status === 'error') {
+      setDuration(trackLength(track));
+      setTrack(track);
+      setAttempt(n => n + 1);
     } else {
-      if (timerRef.current) clearInterval(timerRef.current);
+      playerRef.current.seekTo(seconds, true);
+      playerRef.current.playVideo();
     }
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPlaying, duration, tracks.length]);
+  }
 
-  const playTrack = useCallback((track) => {
-    const idx = tracks.findIndex(t => t.id === track.id || t.youtubeId === track.youtubeId);
-    if (idx !== -1) {
-      setCurrentIndex(idx);
+  function pause() {
+    if (playerRef.current) {
+      setCurrentTime(playerRef.current.getCurrentTime());
+      playerRef.current.pauseVideo();
+    }
+    setStatus('paused');
+    setLiveSync(false);
+  }
+
+  function togglePlay() {
+    if (active) return pause();
+    setExpanded(true);
+    if (playerRef.current && status !== 'error') {
+      setStatus('loading');
+      if (currentTime && playerRef.current.getPlayerState?.() === 5) playerRef.current.seekTo(currentTime, true);
+      playerRef.current.playVideo();
     } else {
-      setTracks(prev => [track, ...prev]);
-      setCurrentIndex(0);
+      start(currentTrack, currentTime);
     }
-    if (track.stationId) {
-      const st = STATIONS.find(s => s.id === track.stationId);
-      if (st) setCurrentStation(st);
-    }
-    setCurrentTime(0);
-    setIsPlaying(true);
-  }, [tracks]);
+  }
 
-  const togglePlay = useCallback(() => {
-    setIsPlaying(prev => !prev);
-  }, []);
+  function playTrack(track) {
+    if (track === currentTrack) togglePlay();
+    else start(track);
+  }
 
-  const nextTrack = useCallback(() => {
-    setCurrentIndex(prev => (prev + 1) % tracks.length);
-    setCurrentTime(0);
-    setIsPlaying(true);
-  }, [tracks.length]);
+  function setStation(stationId) {
+    const track = getTracksByStation(stationId)[0];
+    if (track) start(track);
+  }
 
-  const prevTrack = useCallback(() => {
-    setCurrentIndex(prev => (prev - 1 + tracks.length) % tracks.length);
-    setCurrentTime(0);
-    setIsPlaying(true);
-  }, [tracks.length]);
+  function syncStation() {
+    const { track, seconds } = stationPosition(currentTrack.stationId);
+    start(track, seconds, true);
+  }
 
-  const seekTo = useCallback((seconds) => {
-    const clamped = Math.max(0, Math.min(seconds, duration));
-    setCurrentTime(clamped);
-  }, [duration]);
+  function seekTo(seconds) {
+    const position = Math.max(0, Math.min(Number(seconds), duration));
+    if (!Number.isFinite(position)) return;
+    setCurrentTime(position);
+    setLiveSync(false);
+    playerRef.current?.seekTo(position, true);
+  }
 
-  const setVolume = useCallback((val) => {
-    const num = Math.max(0, Math.min(100, Number(val)));
-    setVolumeState(num);
-    if (num > 0 && isMuted) {
-      setIsMuted(false);
-    }
-  }, [isMuted]);
+  function setVolume(val) {
+    const level = Math.max(0, Math.min(100, Number(val)));
+    setVolumeState(level);
+    setMuted(level === 0);
+  }
 
-  const toggleMute = useCallback(() => {
-    setIsMuted(prev => !prev);
-  }, []);
+  function toggleMute() {
+    if (!volume) setVolumeState(70);
+    setMuted(!isMuted);
+  }
 
-  const setStation = useCallback((stationId) => {
-    const st = STATIONS.find(s => s.id === stationId) || STATIONS[0];
-    setCurrentStation(st);
-    const trackIdx = tracks.findIndex(t => t.stationId === st.id);
-    if (trackIdx !== -1) {
-      setCurrentIndex(trackIdx);
-      setCurrentTime(0);
-      setIsPlaying(true);
-    }
-  }, [tracks]);
-
-  const tuneLive = useCallback(() => {
-    setIsLiveSync(prev => !prev);
-    const now = Math.floor(Date.now() / 1000);
-    const virtualOffset = now % (duration || 300);
-    setCurrentTime(virtualOffset);
-    setIsPlaying(true);
-  }, [duration]);
-
-  const toggleCrt = useCallback(() => {
-    setCrtMode(prev => !prev);
-  }, []);
-
-  const toggleTheatre = useCallback(() => {
-    setTheatreMode(prev => !prev);
-  }, []);
-
-  const toggleVisualizer = useCallback(() => {
-    setVisualizerActive(prev => !prev);
-  }, []);
-
-  const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
-
-  const value = {
-    tracks,
-    currentTrack,
-    currentIndex,
-    isPlaying,
-    volume,
-    isMuted,
-    currentTime,
-    duration,
-    progressPercent,
-    currentStation,
-    crtMode,
-    theatreMode,
-    visualizerActive,
-    isLiveSync,
-    isMobileSheetOpen,
-    playerRef,
-    playTrack,
-    togglePlay,
-    nextTrack,
-    prevTrack,
-    seekTo,
-    setVolume,
-    toggleMute,
-    setStation,
-    tuneLive,
-    toggleCrt,
-    toggleTheatre,
-    toggleVisualizer,
-    setIsMobileSheetOpen
-  };
+  function minimize() {
+    if (active) pause();
+    setExpanded(false);
+  }
 
   return (
-    <AudioContext.Provider value={value}>
+    <AudioContext.Provider value={{
+      currentTrack, currentStation, isPlaying, active, status, volume, isMuted, currentTime, duration,
+      progressPercent: Math.min(100, currentTime / duration * 100),
+      crtMode, theatreMode, visualizerActive, isLiveSync, expanded, attempt,
+      setStatus, setCurrentTime, setDuration, playerRef, playTrack, togglePlay, minimize,
+      expand: () => setExpanded(true),
+      nextTrack: () => start(stepTrack(currentTrack, 1)),
+      prevTrack: () => start(stepTrack(currentTrack, -1)),
+      seekTo, setVolume, toggleMute, setStation,
+      tuneLive: () => isLiveSync ? setLiveSync(false) : syncStation(),
+      toggleCrt: () => setCrtMode(value => !value),
+      toggleTheatre: () => setTheatreMode(value => !value),
+      toggleVisualizer: () => setVisualizerActive(value => !value),
+      endTrack: () => start(stepTrack(currentTrack, 1), 0, isLiveSync),
+      clearSync: () => setLiveSync(false)
+    }}>
       {children}
     </AudioContext.Provider>
   );
