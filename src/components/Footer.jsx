@@ -1,121 +1,60 @@
-import React from 'react';
+import { isSupabaseConfigured } from '../lib/supabase.js';
 
-export default function Footer({ onSwitchView, onOpenArena }) {
+const year = new Date().getFullYear();
+const links = {
+  home: 'Home (Overview)',
+  apparel: 'Apparel (Band & Grunge Tees)',
+  art: 'Art (Lithographs & Screenprints)',
+  music: 'Music (Radio Sound System)',
+  manifesto: 'Brand Manifesto'
+};
+
+const channels = [
+  'Instagram // @oddfrequency.in',
+  'Discord // Underground Signal',
+  'Spotify // Brand Audio Archive'
+];
+
+export default function Footer({ arenaLink }) {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-top-grid">
-          {/* Brand info column */}
-          <div className="footer-col-brand">
-            <div className="footer-brand-title">
-              ODD FREQUENCY
-            </div>
+          <div>
+            <div className="footer-brand-title">ODD FREQUENCY</div>
             <p className="footer-brand-bio">
-              Independent experimental clothing brand for Indian counterculture. Exploring the collision between authentic vintage rock &amp; metal tour wear, Charli brat-summer irony, visual lithograph art, and underground radio soundscapes.
+              Independent experimental clothing brand for Indian counterculture. Exploring vintage rock and metal tour wear, brat-summer irony, lithographs and underground radio.
             </p>
-            <div style={{ marginTop: '0.5rem' }}>
-              <span className="badge-id">CONCEPT PROTOTYPE &bull; ZERO REAL PAYMENTS</span>
-            </div>
+            <span className="badge-id">CONCEPT PROTOTYPE &bull; ZERO REAL PAYMENTS</span>
           </div>
-
-          {/* Navigation links */}
-          <div className="footer-col-nav">
+          <nav className="footer-col-nav" aria-label="Footer">
             <h4>EXPLORATION</h4>
             <ul className="footer-links-list">
-              <li>
-                <a href="#home" onClick={(e) => { e.preventDefault(); onSwitchView('home'); }}>
-                  Home (Overview)
-                </a>
-              </li>
-              <li>
-                <a href="#apparel" onClick={(e) => { e.preventDefault(); onSwitchView('apparel'); }}>
-                  Apparel (Band &amp; Grunge Tees)
-                </a>
-              </li>
-              <li>
-                <a href="#art" onClick={(e) => { e.preventDefault(); onSwitchView('art'); }}>
-                  Art (Lithographs &amp; Screenprints)
-                </a>
-              </li>
-              <li>
-                <a href="#music" onClick={(e) => { e.preventDefault(); onSwitchView('music'); }}>
-                  Music (Radio Sound System)
-                </a>
-              </li>
-              <li>
-                <a href="#vote-drop" onClick={(e) => { e.preventDefault(); onOpenArena(); }}>
-                  Vote on Next Drop
-                </a>
-              </li>
-              <li>
-                <a href="#manifesto" onClick={(e) => { e.preventDefault(); onSwitchView('manifesto'); }}>
-                  Brand Manifesto
-                </a>
-              </li>
+              {Object.entries(links).map(([key, label]) => (
+                <li key={key}><a href={'#' + key}>{label}</a></li>
+              ))}
+              <li><a href={arenaLink}>Vote on Next Drop</a></li>
             </ul>
-          </div>
-
-          {/* Community & Social placeholders */}
+          </nav>
           <div className="footer-col-social">
             <h4>COMMUNITY CHANNELS</h4>
             <ul className="footer-links-list">
-              <li>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  Instagram // @oddfrequency.in <span style={{ color: 'var(--accent-lime)', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}>[Coming Soon]</span>
-                </span>
-              </li>
-              <li>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  Discord // Underground Signal <span style={{ color: 'var(--accent-lime)', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}>[Coming Soon]</span>
-                </span>
-              </li>
-              <li>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  Spotify // Brand Audio Archive <span style={{ color: 'var(--accent-lime)', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}>[Coming Soon]</span>
-                </span>
-              </li>
-              <li>
-                <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
-                  Contact // Direct Inquiries <span style={{ color: 'var(--accent-lime)', fontSize: '0.7rem', fontFamily: 'var(--font-mono)' }}>[Opening with Drop #01]</span>
-                </span>
-              </li>
+              {channels.map(channel => <li key={channel}>{channel} <small>[Coming Soon]</small></li>)}
+              <li>Contact // Direct Inquiries <small>[Opening with Drop #01]</small></li>
             </ul>
           </div>
         </div>
-
-        {/* Pre-Launch Transparency & Privacy Notice */}
-        <div style={{
-          marginTop: '2rem',
-          padding: '1.25rem 1.5rem',
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border-color)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.75rem',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.6'
-        }}>
-          <div style={{ color: 'var(--text-primary)', fontWeight: '700', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
-            // PRE-LAUNCH TRANSPARENCY &amp; PRIVACY NOTICE
-          </div>
-          <p style={{ marginBottom: '0.5rem' }}>
-            <strong>Concept Stage:</strong> Odd Frequency is currently an independent prototype testing demand for limited-run apparel in India. No commercial transactions, inventory sales, or payments take place on this website.
-          </p>
-          <p style={{ marginBottom: '0.5rem' }}>
-            <strong>Data &amp; Privacy:</strong> This website does not currently connect to a persistent external database or tracking server. Votes and waitlist inputs remain strictly within your local browser session unless an official backend endpoint is configured. We do not sell or distribute visitor data.
-          </p>
-          <p style={{ margin: 0 }}>
-            <strong>Contact &amp; Inquiries:</strong> Official contact channels and community links will be announced upon the public deployment of Drop #01.
-          </p>
+        <div className="notice-box">
+          <strong>PRE-LAUNCH &amp; PRIVACY</strong>
+          <p>Odd Frequency is testing demand for limited-run apparel in India. No payments or sales take place here.</p>
+          <p>{isSupabaseConfigured
+            ? 'Votes use an anonymous browser identifier. We store votes and submitted waitlist addresses in Supabase. Art likes stay in this browser.'
+            : 'Preview votes and art likes stay in this browser. Waitlist registration is closed.'}
+            {' '}Cover images, fonts and the radio player may load from external services.</p>
         </div>
-
-        {/* Bottom copyright & disclaimer row */}
-        <div className="footer-bottom-row">
-          <div>
-            &copy; 2026 ODD FREQUENCY &bull; ALL RIGHTS RESERVED.
-          </div>
-          <div>
-            DEMAND-VALIDATION PROTOTYPE &bull; FABRICATED IN INDIA &bull; NO OVERPRODUCTION
-          </div>
+        <div className="footer-bottom-bar">
+          <span>&copy; {year} ODD FREQUENCY &bull; ALL RIGHTS RESERVED.</span>
+          <span>DEMAND-VALIDATION PROTOTYPE &bull; FABRICATED IN INDIA &bull; NO OVERPRODUCTION</span>
         </div>
       </div>
     </footer>
