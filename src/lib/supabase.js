@@ -59,13 +59,13 @@ export async function submitWaitlistEmail(email, productId = null) {
     return { success: false, message: 'Please provide a valid email address.' };
   }
 
-  const list = productId ? `the ${productId} notification list` : 'the launch list';
+  const message = productId ? `Request received for ${productId}.` : 'You’re signed up for new drops.';
   try {
     await request('waitlist', { email: address, product_id: productId });
-    return { success: true, message: `You’re on ${list}.` };
+    return { success: true, message };
   } catch (error) {
-    if (error.code === '23505') return { success: true, message: `You’re already on ${list}.` };
-    return { success: false, message: 'Could not join the waitlist. Please try again.' };
+    if (error.code === '23505') return { success: true, message: message };
+    return { success: false, message: 'Could not save your email. Please try again.' };
   }
 }
 

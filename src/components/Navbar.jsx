@@ -39,13 +39,13 @@ export default function Navbar({ view, total, arenaLink }) {
     <>
       <div className="disclaimer-strip">
         <span className="dot" aria-hidden="true" />
-        <span><strong>CONCEPT PROTOTYPE:</strong> We carry zero inventory. Vote for your favourite designs to help us decide what to manufacture in India. No real payments.</span>
+        <span><strong>ALL TEES ₹300–₹350</strong> &bull; THE VOID + THE FEED</span>
       </div>
       <header className="site-nav" data-open={mobileOpen}>
         <div className="container nav-inner">
-          <a href="#home" className="brand-logo-wrap" aria-label="Odd Frequency Home" onClick={() => setMobileOpen(false)}>
+          <a href="#home" className="brand-logo-wrap" aria-label="Odd Freakquency Home" onClick={() => setMobileOpen(false)}>
             <span className="brand-wordmark">
-              ODD FREQUENCY
+              ODD FREAKQUENCY
               <span className="brand-mark-wave" aria-hidden="true"><span /><span /><span /><span /></span>
             </span>
             <span className="brand-tag">00 // INDEPENDENT LABEL</span>

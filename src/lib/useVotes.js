@@ -60,7 +60,7 @@ export function useVotes(notify) {
         ids: [...new Set([...prev.ids, ...ids])],
         counts: { ...prev.counts, ...Object.fromEntries(ids.map(item => [item, 1])) }
       }));
-      notify(saved ? 'Preview vote saved in this browser.' : 'Storage unavailable. This vote lasts until you reload.');
+      notify(saved ? 'Your vote saved in this browser.' : 'Storage unavailable. This vote lasts until you reload.');
       return;
     }
 

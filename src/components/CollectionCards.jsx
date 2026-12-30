@@ -3,7 +3,7 @@ import { PRODUCTS } from '../data/products.js';
 const sections = [
   {
     id: 'apparel', title: 'APPAREL', image: 'slipknot-tee', tag: '01 // WEARABLE TEXTILES',
-    count: `${PRODUCTS.length} DESIGNS • CONCEPT`,
+    count: `${PRODUCTS.length} TEES • ₹300–₹350`,
     description: 'Vintage band tour merch, mineral-wash tees, brat summer minimalism and 90s contrast ringers.',
     details: '240-300 GSM / VINTAGE WASH / SINGLE STITCH', action: 'EXPLORE APPAREL'
   },
@@ -26,8 +26,8 @@ export default function CollectionCards() {
     <section className="duality-section container" aria-labelledby="duality-heading">
       <div className="duality-intro">
         <div>
-          <h2 id="duality-heading" className="duality-title">THREE PILLARS. ONE FREQUENCY.</h2>
-          <p>Explore the designs, artwork and radio behind Odd Frequency.</p>
+          <h2 id="duality-heading" className="duality-title">THREE PILLARS. ONE FREAKQUENCY.</h2>
+          <p>Explore the designs, artwork and radio behind Odd Freakquency.</p>
         </div>
         <span className="duality-hint font-mono">[ SELECT PORTAL TO ENTER ]</span>
       </div>

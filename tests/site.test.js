@@ -8,7 +8,7 @@ import { STATIONS, getTracksByStation } from '../src/data/musicTracks.js';
 import { collectionProducts, sortedProducts } from '../src/lib/catalogue.js';
 import { parseRoute, APPAREL_VIEWS } from '../src/lib/navigation.js';
 import { readIds, saveIds } from '../src/lib/preview.js';
-import { stationPosition, stepTrack, trackLength } from '../src/utils/radio.js';
+import { shuffleStation, stationPosition, trackLength } from '../src/utils/radio.js';
 
 test('All design IDs are unique and images exist', () => {
   const items = [...PRODUCTS, ...ART_PIECES, ...DROP_CONCEPTS];
@@ -41,7 +41,7 @@ test('Sort and filter keep the original catalogue order intact', () => {
   assert.equal(sortedProducts(PRODUCTS, 'All', 'voted', { 'OF-SOAD': 55 })[0].id, 'OF-SOAD');
   const ringers = sortedProducts(PRODUCTS, 'Ringer & Baby Tees', 'price-asc', {});
   assert.ok(ringers.every(item => item.styleGroup === 'ringer'));
-  assert.ok(ringers[0].indicativePrice <= ringers[1].indicativePrice);
+  assert.ok(ringers[0].price <= ringers[1].price);
   assert.deepEqual(PRODUCTS.map(item => item.id), original);
 });
 
@@ -72,13 +72,26 @@ test('Station navigation and schedule wrap within the chosen station', () => {
   for (const station of STATIONS) {
     const queue = getTracksByStation(station.id);
     assert.ok(queue.length > 1);
-    assert.equal(stepTrack(queue[0], -1), queue.at(-1));
-    assert.equal(stepTrack(queue.at(-1), 1), queue[0]);
     let seconds = 0;
     for (const track of queue) {
       assert.deepEqual(stationPosition(station.id, seconds * 1000), { track, seconds: 0 });
       seconds += trackLength(track);
     }
     assert.deepEqual(stationPosition(station.id, seconds * 1000), { track: queue[0], seconds: 0 });
+  }
+});
+
+test('shuffle covers a station once and avoids repeating the previous track', () => {
+  for (const { id } of STATIONS) {
+    const tracks = getTracksByStation(id);
+    const queue = shuffleStation(tracks, tracks[0]);
+    assert.notEqual(queue[0], tracks[0]);
+    assert.deepEqual(new Set(queue), new Set(tracks));
+  }
+});
+
+test('every shirt costs ₹300–₹350', () => {
+  for (const item of [...PRODUCTS, ...DROP_CONCEPTS.filter(item => !item.name.includes('HOODIE'))]) {
+    assert.ok(item.price >= 300 && item.price <= 350, item.id);
   }
 });

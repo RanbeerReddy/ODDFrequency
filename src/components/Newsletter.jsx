@@ -5,12 +5,12 @@ export default function Newsletter() {
     <section className="first-frequency-section" aria-labelledby="newsletter-heading">
       <div className="container">
         <div className="first-freq-box">
-          <span className="first-freq-tag">// FIRST FREQUENCY &bull; LAUNCH INTEREST</span>
+          <span className="first-freq-tag">// ODD FREAKQUENCY &bull; MAILING LIST</span>
           <h2 id="newsletter-heading" className="first-freq-title">
-            BE IN THE SIGNAL BEFORE THE DROP.
+            GET THE NEXT DROP.
           </h2>
           <p className="first-freq-subtitle">
-            The early access list is for sample testing invitations and updates about the first production run.
+            Get new tees and radio picks in your inbox.
           </p>
 
           <WaitlistForm />

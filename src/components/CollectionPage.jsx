@@ -15,11 +15,11 @@ const collections = {
   },
   band: {
     title: 'VINTAGE BAND TEES', subtitle: 'CONCERT ARCHIVE // 70s-90s ROCK & METAL',
-    description: 'Authentic tour tees inspired by Slipknot, Black Sabbath, Led Zeppelin, Metallica, and Nirvana. Heavyweight mineral stonewash with cracked discharge prints.'
+    description: 'Tour-inspired graphics on washed cotton, from Black Sabbath to Nirvana.'
   },
   meme: {
     title: 'POP & MEME AESTHETIC', subtitle: 'BRAT SUMMER // HYPER-IRONY',
-    description: 'Iconic Charli brat summer neon minimalist shirts, retro sci-fi parodies, and internet counterculture statement garments.'
+    description: 'Neon tees, retro sci-fi prints and internet jokes.'
   },
   ringer: {
     title: 'RINGER & BABY TEES', subtitle: '90s HERITAGE // CONTRAST TRIMS',
@@ -27,7 +27,7 @@ const collections = {
   },
   apparel: {
     title: 'APPAREL COLLECTION', subtitle: 'VINTAGE BAND, GRUNGE & CULT TEES',
-    description: 'Explore the complete collection and vote for the pieces you want made in India.'
+    description: 'From washed black band tees to contrast ringers. Every tee ₹300–₹350.'
   }
 };
 

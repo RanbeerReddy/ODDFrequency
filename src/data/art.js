@@ -3,7 +3,7 @@ export const ART_PIECES = [
     id: "ART-001",
     productId: "OF-BERSERK",
     title: "ECLIPSE OF THE HAWK",
-    artist: "Odd Frequency Lab & Kuro",
+    artist: "Odd Freakquency Lab & Kuro",
     year: "1997 / Archive Scan",
     medium: "Distressed Ink Lithograph on Raw Canvas",
     category: "Dark Fantasy",

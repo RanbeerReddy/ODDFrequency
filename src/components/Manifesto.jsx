@@ -10,7 +10,7 @@ export default function Manifesto() {
               CLOTHES FOR THE BEAUTIFULLY OUT OF SYNC.
             </h2>
             <div style={{ marginTop: '1rem' }}>
-              <span className="badge-id">DEMAND-FIRST &bull; ZERO DEADSTOCK &bull; MADE FOR INDIA</span>
+              <span className="badge-id">GRAPHIC TEES &bull; UNDERGROUND RADIO &bull; INDIA</span>
             </div>
             <div className="manifesto-actions">
               <a className="btn-outline" href="#void">ENTER THE VOID &rarr;</a>
@@ -20,13 +20,10 @@ export default function Manifesto() {
 
           <div className="manifesto-text-block">
             <p>
-              Mainstream streetwear has become a predictable loop of copy-paste luxury logos and inflated hype-tax. <strong>Odd Frequency</strong> was founded on a different wavelength.
+              <strong>Odd Freakquency</strong> starts with the shirt you keep pulling out of the wash. The one with cracked ink and a band on the front that nobody else at the party knows.
             </p>
             <p>
-              We live between two polarities: the existential melancholy of the underground (<strong>The Void</strong>) and the absurd, hyper-ironic speed of our digital screens (<strong>The Feed</strong>). Instead of pretending these worlds don't coexist in the same brain, we built a brand that embraces both.
-            </p>
-            <p>
-              We carry zero upfront inventory. We don't flood landfills. Every garment on this site is an open design proposition. You vote, we calibrate demand, and only the highest-conviction pieces get sourced and stitched.
+              <strong>The Void</strong> is for the faded black tees. <strong>The Feed</strong> is for the lime green one you wear the next morning.
             </p>
 
             <div className="manifesto-pillars">
@@ -37,9 +34,9 @@ export default function Manifesto() {
                 </div>
               </div>
               <div className="pillar-box">
-                <div className="pillar-title">02 / DEMAND VALIDATED</div>
+                <div className="pillar-title">02 / COMMUNITY PICKS</div>
                 <div className="pillar-desc">
-                  No artificial scarcity or fake timer drops. If you want it, vote for it. If enough people agree, we make it.
+                  Vote for the graphics you want to see featured next.
                 </div>
               </div>
               <div className="pillar-box">
@@ -49,9 +46,9 @@ export default function Manifesto() {
                 </div>
               </div>
               <div className="pillar-box">
-                <div className="pillar-title">04 / ETHICAL PRICING</div>
+                <div className="pillar-title">04 / TEE PRICES</div>
                 <div className="pillar-desc">
-                  Direct-to-community pricing in ₹ INR without middleman markups or counterfeit hype premiums.
+                  ₹300 to ₹350 across both collections.
                 </div>
               </div>
             </div>

@@ -150,7 +150,7 @@ export default function MusicPage() {
           </div>
         </div>
         <p className="collection-hero-desc">
-          <strong>ODD FREQUENCY RADIO &mdash; </strong>
+          <strong>ODD FREAKQUENCY RADIO &mdash; </strong>
           Explore slowcore, dreampop, romantic darkwave, Florida death metal, noir jazz and bedroom lo-fi.
         </p>
       </div>

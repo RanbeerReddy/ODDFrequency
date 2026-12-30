@@ -82,9 +82,9 @@ export default function ArtPage({ votes, arenaLink }) {
             <div className="modal-fit-tag">{selected.artist} &bull; {selected.year}</div>
             <p className="modal-concept-desc">{selected.description}</p>
             <div className="modal-actions-wrap">
-              <p>Want to see this artwork on a heavyweight tee in the next production run?</p>
+              <p>Want this print on a tee?</p>
               <VoteButton className="btn-modal-vote" vote={vote} name={selected.title}>
-                VOTE TO MANUFACTURE · {selected.productId}
+                VOTE FOR THIS PRINT · {selected.productId}
               </VoteButton>
               {vote.voteError && <p role="alert" className="waitlist-error">{vote.voteError}</p>}
             </div>

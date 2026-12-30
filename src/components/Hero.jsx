@@ -5,19 +5,19 @@ export default function Hero() {
     <section className="hero-section container" aria-labelledby="hero-title">
       <div className="hero-meta-strip">
         <span>// INDEPENDENT EXPERIMENTAL WEAR &amp; SOUND</span>
-        <span>CONCEPT STAGE &bull; DEMAND VALIDATION</span>
+        <span>GRAPHIC TEES &bull; ₹300–₹350</span>
         <span>EST. 2026 // INDIA</span>
       </div>
-      <h1 id="hero-title" className="hero-headline">FIND YOUR FREQUENCY.</h1>
+      <h1 id="hero-title" className="hero-headline">FIND YOUR FREAKQUENCY.</h1>
       <p className="hero-subheading">
         <strong>Clothes for the beautifully out of sync.</strong>{' '}
-        Zero inventory. Zero hype-tax. Vintage 90s band tour merch, dark fantasy manga graphics, Charli brat-summer irony, and underground radio soundscapes designed for counterculture youth.
+        Faded tour graphics, acid-bright baby tees and a radio for the ride home.
       </p>
       <div className="hero-sub-meta">
         <a className="hero-pill" href="#apparel">APPAREL &bull; Vintage Band &amp; Grunge Tees ({PRODUCTS.length})</a>
         <a className="hero-pill" href="#art">ART &bull; Screenprint &amp; Tour Poster Archive</a>
         <a className="hero-pill" href="#music">MUSIC &bull; 5-Frequency Radio Sound System</a>
-        <a className="hero-pill" href="#next-drop">&rarr; Vote on Next Drop Prototype</a>
+        <a className="hero-pill" href="#next-drop">&rarr; Community Picks</a>
       </div>
     </section>
   );
