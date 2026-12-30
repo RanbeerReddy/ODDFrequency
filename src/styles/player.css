@@ -1,19 +1,19 @@
 .cyberdeck-minimized {
   position: fixed;
   bottom: 20px;
-  right: 20px;
+  left: 20px;
   z-index: var(--z-cyberdeck);
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: #110f1a;
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  padding: 0.5rem 0.95rem;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(180deg, #32363d 0%, #111317 100%);
+  border: 2px solid #969ba3;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   cursor: pointer;
-  font-size: 0.75rem;
-  color: var(--text-primary);
+  font-size: 0.74rem;
+  color: #f0f2f5;
   animation: modal-fade-in 0.2s ease;
   max-width: calc(100vw - 40px);
 }
@@ -148,8 +148,10 @@
 .mobile-sheet-drawer {
   width: 100%;
   max-height: 92dvh;
-  background: #110f1a;
-  border-top: 1px solid rgba(168, 85, 247, 0.5);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 5px),
+    #07080a;
+  border-top: 2px solid #969ba3;
   border-top-left-radius: var(--radius-lg);
   border-top-right-radius: var(--radius-lg);
   padding: 1rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom, 0));

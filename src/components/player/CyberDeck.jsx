@@ -1,62 +1,90 @@
 import { useAudio } from '../../context/useAudio.js';
 import { ModeButtons, Scrubber, Transport, Tuner, Volume } from './Controls.jsx';
-import PlayIcon from './PlayIcon.jsx';
 import PlayerFrame from './PlayerFrame.jsx';
 import Cover from './Cover.jsx';
-import VisualizerBars from './VisualizerBars.jsx';
 
-export default function CyberDeck() {
+export default function CyberDeck({ minimized = false }) {
   const {
-    currentTrack, currentStation, isPlaying, active, togglePlay, minimize,
-    theatreMode, toggleTheatre, visualizerActive, toggleVisualizer
+    currentTrack, currentStation, active, togglePlay, expand, minimize, theatreMode
   } = useAudio();
+
   return (
-    <aside className={'cyberdeck-floating' + (theatreMode ? ' theatre-mode' : '')} aria-label="Odd Frequency radio">
-      <div className="cyberdeck-header">
-        <div className="cyberdeck-header-left">
-          <span className="live-dot-pulse" />
-          <span className="deck-title font-mono">ODD FREQUENCY // {currentStation.frequency} [{currentStation.badge}]</span>
-        </div>
-        <div className="cyberdeck-header-actions">
-          <ModeButtons />
-          <button className="deck-pill-btn" onClick={toggleTheatre} aria-pressed={theatreMode}>THEATRE</button>
-          <button className="deck-window-btn" onClick={minimize} aria-label="Pause and minimize radio player">&minus;</button>
-        </div>
-      </div>
-      <Tuner />
-      <PlayerFrame />
-      <div className="cyberdeck-body">
-        <div className="deck-media-wrap">
-          <Cover src={currentTrack.cover} alt={currentTrack.title} className="deck-thumb" />
-          {visualizerActive && (
-            <div className="deck-thumb-visualizer">
-              <VisualizerBars isPlaying={isPlaying} barCount={8} accentColor={currentStation.accent} />
-            </div>
-          )}
-          <button className="deck-thumb-play-overlay" onClick={togglePlay} aria-label={active ? 'Pause' : 'Play'}>
-            <PlayIcon active={active} size={22} />
+    <aside
+      className={
+        (minimized ? 'cyberdeck-minimized' : 'cyberdeck-floating') +
+        (theatreMode && !minimized ? ' theatre-mode' : '')
+      }
+      aria-label="Odd Freakquency radio"
+    >
+      {minimized ? (
+        <>
+          <button className="expand-player" onClick={expand} aria-label="Expand radio player">
+            <span className="live-dot-pulse" />
+            <span className="font-mono">{currentStation.frequency} [{currentStation.badge}]</span>
+            <span className="min-track-title">{currentTrack.title}</span>
+            <span aria-hidden="true">⌃</span>
           </button>
-        </div>
-        <div className="deck-content-wrap">
-          <div className="deck-meta-info">
-            <h4 className="deck-track-title" title={currentTrack.title}>{currentTrack.title}</h4>
-            <div className="deck-artist-row">
-              <span className="deck-artist-name">{currentTrack.artist}</span>
-              <span className="deck-tag-pill" style={{ color: currentStation.accent }}>{currentStation.frequency}</span>
-            </div>
+          <button className="deck-btn-tiny" onClick={togglePlay} data-audio-skip-unlock="">
+            {active ? 'PAUSE' : 'PLAY'}
+          </button>
+        </>
+      ) : null}
+
+      <div className={minimized ? 'cyberdeck-shell is-hidden-keep-alive' : 'cyberdeck-shell'}>
+        {/* Brushed chrome top title bar */}
+        <div className="cyberdeck-header" hidden={minimized}>
+          <div className="cyberdeck-header-left">
+            <span className="deck-title font-mono">
+              {currentStation.name} // {currentStation.frequency}
+            </span>
           </div>
-          <Scrubber />
-          <div className="deck-controls-row">
-            <Transport />
-            <Volume />
-            <button className="deck-control-icon-btn" onClick={toggleVisualizer}
-              aria-pressed={visualizerActive} aria-label="Toggle audio visualizer">
-              <svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" strokeWidth="2">
-                <path d="M2 5v5m5-8v11m5-9v7" />
-              </svg>
+          <div className="cyberdeck-header-actions">
+            <ModeButtons />
+            <span className="deck-source-badge font-mono">YOUTUBE</span>
+            <button
+              className="deck-window-btn"
+              onClick={minimize}
+              data-audio-skip-unlock=""
+              aria-label="Minimize radio player"
+              title="Minimize"
+            >
+              &minus;
             </button>
           </div>
         </div>
+
+        {/* Keep PlayerFrame mounted even when minimized so music never stops */}
+        <div className="cyberdeck-body">
+          <div className="deck-media-wrap">
+            {currentTrack.src ? (
+              <Cover src={currentTrack.cover} alt={currentTrack.title} className="deck-thumb" />
+            ) : (
+              <PlayerFrame />
+            )}
+          </div>
+
+          {!minimized && (
+            <div className="deck-content-wrap">
+              <div className="deck-meta-info">
+                <h4 className="deck-track-title" title={currentTrack.title}>
+                  {currentTrack.title}
+                </h4>
+                <p className="deck-artist-name">
+                  {currentTrack.artist} &middot; {currentTrack.src ? 'Radio' : 'YouTube'}
+                </p>
+              </div>
+
+              <Scrubber />
+
+              <div className="deck-controls-row">
+                <Transport />
+                <Volume />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {!minimized && <Tuner />}
       </div>
     </aside>
   );

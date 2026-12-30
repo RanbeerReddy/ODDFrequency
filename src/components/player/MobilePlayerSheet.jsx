@@ -9,32 +9,34 @@ export default function MobilePlayerSheet() {
     <>
       <div className="sheet-top-header">
         <div className="sheet-badge-wrap">
-          <span className="live-dot-pulse" />
-          <span className="font-mono sheet-station-badge">{currentStation.frequency} [{currentStation.badge}]</span>
+          <span className="font-mono sheet-station-badge">{currentStation.name} // {currentStation.frequency}</span>
         </div>
         <div className="sheet-top-buttons">
           <ModeButtons mobile />
-          <button className="sheet-close-btn" onClick={minimize} aria-label="Pause and close radio sheet">&times;</button>
+          <span className="deck-source-badge font-mono">YOUTUBE</span>
+          <button
+            className="sheet-close-btn"
+            onClick={minimize}
+            data-audio-skip-unlock=""
+            aria-label="Close radio sheet"
+          >
+            &times;
+          </button>
         </div>
       </div>
       <Tuner mobile />
       <PlayerFrame />
-      {!attempt && (
+      {(!attempt || currentTrack.src) && (
         <div className="sheet-art-wrap">
           <Cover src={currentTrack.cover} alt={currentTrack.title} className="sheet-album-art" />
         </div>
       )}
       <div className="sheet-track-info">
         <h3 className="sheet-track-title">{currentTrack.title}</h3>
-        <p className="sheet-artist-name">{currentTrack.artist}</p>
-        <div className="sheet-tag-row">
-          <span className="badge-id">{currentStation.frequency}</span>
-          <span className="badge-id">{currentStation.id}</span>
-          <span className="sheet-note-text font-mono">{currentTrack.note}</span>
-        </div>
+        <p className="sheet-artist-name">{currentTrack.artist} &middot; {currentTrack.src ? 'Radio' : 'YouTube'}</p>
       </div>
       <Scrubber mobile />
-      <div className="sheet-controls-grid"><Transport mobile /></div>
+      <Transport mobile />
       <Volume mobile />
     </>
   );

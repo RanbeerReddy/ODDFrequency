@@ -1,14 +1,14 @@
 export const STATIONS = [
   {
     id: "void",
-    name: "ODD FREQUENCY #01",
+    name: "ODD FREAKQUENCY #01",
     frequency: "98.4 FM",
     genre: "SLOWCORE & DREAMPOP",
     tagline: "Cigarettes After Sex / Summer Salt / King Krule / Slowcore & Dreampop",
     accent: "#a855f7",
     badge: "THE VOID",
     playlistId: "PLX3pJ_cUqMmg",
-    tapeTitle: "ODD FREQUENCY #01 // DREAMPOP & SLOWCORE",
+    tapeTitle: "ODD FREAKQUENCY #01 // DREAMPOP & SLOWCORE",
     trackCount: 19,
     duration: "74m",
     tags: ["Dreampop", "Slowcore", "Ambient"],
