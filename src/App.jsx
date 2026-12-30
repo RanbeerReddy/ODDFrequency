@@ -20,9 +20,10 @@ const featured = PRODUCTS.filter(product => product.isFeatured);
 
 export default function App() {
   const [{ view, arena }, setRoute] = useState(() => parseRoute(location.hash));
-  const [product, setProduct] = useState(null);
+  const [selected, setSelected] = useState(null);
   const [notice, setNotice] = useState(null);
   const notify = useCallback(message => setNotice({ message }), []);
+  const selectProduct = useCallback((product, openBuy = false) => setSelected({ product, openBuy }), []);
   const votes = useVotes(notify);
   const arenaLink = view === 'home' ? '#next-drop' : `#${view}/next-drop`;
 
@@ -34,7 +35,7 @@ export default function App() {
 
   useEffect(() => {
     function sync() {
-      setProduct(null);
+      setSelected(null);
       setRoute(parseRoute(location.hash));
     }
     window.addEventListener('hashchange', sync);
@@ -61,17 +62,17 @@ export default function App() {
               <section className="container featured">
                 <div className="featured-header">
                   <div>
-                    <h2>FLAGSHIP CONCEPTS</h2>
-                    <p>Featured designs open for voting.</p>
+                    <h2>TEES ON ROTATION</h2>
+                    <p>Pick a tee for fit, fabric and price.</p>
                   </div>
                   <a href="#apparel">VIEW ALL {PRODUCTS.length} PIECES &rarr;</a>
                 </div>
-                <ProductGrid products={featured} votes={votes} onSelect={setProduct} />
+                <ProductGrid products={featured} votes={votes} onSelect={selectProduct} />
               </section>
             </>
           )}
           {APPAREL_VIEWS[view] && (
-            <CollectionPage key={view} view={view} votes={votes} onSelect={setProduct} />
+            <CollectionPage key={view} view={view} votes={votes} onSelect={selectProduct} />
           )}
           {view === 'art' && <ArtPage votes={votes} arenaLink={arenaLink} />}
           {view === 'music' && <MusicPage />}
@@ -81,8 +82,14 @@ export default function App() {
         {view === 'home' && <Manifesto />}
         <Newsletter />
       </main>
-      {product && (
-        <ProductModal product={product} onClose={() => setProduct(null)} vote={votes.propsFor(product.id)} />
+      {selected && (
+        <ProductModal
+          key={selected.product.id + (selected.openBuy ? '-buy' : '')}
+          product={selected.product}
+          openBuy={selected.openBuy}
+          onClose={() => setSelected(null)}
+          vote={votes.propsFor(selected.product.id)}
+        />
       )}
       <Radio />
       <Footer arenaLink={arenaLink} />

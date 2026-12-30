@@ -27,8 +27,8 @@ export default function ProductGrid({ products, votes, onSelect }) {
             </h3>
             <div className="product-fit">{product.fit}</div>
             <div className="product-price-block">
-              <div className="indicative-price">₹{product.indicativePrice.toLocaleString('en-IN')}</div>
-              <span className="price-stage-label">[ Indicative Concept Price ]</span>
+              <div className="tee-price">₹{product.price.toLocaleString('en-IN')}</div>
+              <button className="btn-buy-tee" onClick={() => onSelect(product, true)}>BUY</button>
             </div>
           </div>
         </article>

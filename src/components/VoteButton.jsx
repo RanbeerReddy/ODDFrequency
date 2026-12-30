@@ -7,14 +7,16 @@ export function Heart({ filled }) {
   );
 }
 
-export default function VoteButton({ vote, name, className, children, showCount = true }) {
+export default function VoteButton({ vote, name, className, children, showCount = true, compact = false }) {
   const { hasVoted, busy, voteCount, onVote } = vote;
   return (
     <button className={className + (hasVoted ? ' voted' : '')} onClick={onVote}
       disabled={busy || hasVoted} aria-busy={busy}
+      title={hasVoted ? `Voted for ${name}` : `Vote for ${name}`}
       aria-label={`${hasVoted ? 'Voted for' : 'Vote for'} ${name}, ${voteCount} votes`}>
       <Heart filled={hasVoted} />
-      <span>{hasVoted ? 'VOTED' : busy ? '…' : children}</span>
+      {!compact && <span>{hasVoted ? 'VOTED' : busy ? '…' : children}</span>}
+      {compact && busy && <span>…</span>}
       {showCount && <span>({voteCount})</span>}
     </button>
   );
